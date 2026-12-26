@@ -1,24 +1,20 @@
-import { Link } from "waku";
-
-export default async function NotFound() {
+import { Sky } from "../components/Water";
+export default function NotFound() {
   return (
-    <div className="gap-md flex grow flex-col items-center justify-center">
-      <title>Not Found - Simirall</title>
-      <div className="bg-linear-to-r from-teal-300 to-sky-400 bg-clip-text text-8xl text-transparent">
-        Not Found
+    <>
+      <title>ページが見つかりません | しみらー</title>
+      <meta content="noindex" name="robots" />
+      <div className="sub">
+        <h1 className="wrap">404</h1>
+        <Sky compact />
       </div>
-      <Link
-        className="rounded-full bg-sky-300 px-8 py-3 font-bold text-white transition-all hover:-translate-y-1 hover:bg-sky-400 active:translate-y-0 dark:bg-sky-500 dark:hover:bg-sky-400"
-        to="/"
-      >
-        Back Home
-      </Link>
-    </div>
+      <div className="wrap details">
+        <p>ページが見つかりませんでした。</p>
+        <a className="more" href="/">
+          トップへ戻る
+        </a>
+      </div>
+    </>
   );
 }
-
-export const getConfig = async () => {
-  return {
-    render: "static",
-  } as const;
-};
+export const getConfig = async () => ({ render: "static" }) as const;

@@ -1,0 +1,281 @@
+/* Lagoon の文字組みと操作時の表示 */
+.lagoon {
+  --thumb: light-dark(#59858e, #628f99);
+  --selection: light-dark(#18576a, #a1e3d8);
+  --selected-ink: light-dark(#f4fcfb, #092735);
+  --section-space: clamp(3.5rem, 7vw, 6rem);
+  font-kerning: normal;
+  text-autospace: normal;
+  letter-spacing: 0.025em;
+  scrollbar-color: var(--thumb) var(--paper);
+}
+.lagoon ::selection {
+  color: var(--selected-ink);
+  text-shadow: none;
+  background: var(--selection);
+}
+.lagoon :is(h1, h2, h3) {
+  font-feature-settings: "palt";
+  letter-spacing: 0.055em;
+  text-wrap: balance;
+}
+.lagoon .hero h1 {
+  text-indent: -0.1em;
+  letter-spacing: 0.065em;
+}
+.lagoon :is(h2, h3) small {
+  display: inline-block;
+  margin-inline-start: 0.45em;
+  font:
+    400 0.8125rem / 1.5 "Yu Gothic Medium",
+    "Hiragino Sans",
+    sans-serif;
+  vertical-align: 0.12em;
+  letter-spacing: 0.075em;
+}
+.lagoon p {
+  line-height: 1.95;
+  text-spacing-trim: trim-start;
+  overflow-wrap: anywhere;
+  word-break: auto-phrase;
+}
+.lagoon .hero {
+  & small {
+    margin-top: 0.32em;
+    line-height: 1.55;
+    color: #e0f1f4;
+    text-indent: 0;
+    letter-spacing: 0.085em;
+  }
+  & p {
+    margin-top: 1em;
+    line-height: 1.65;
+    letter-spacing: 0.07em;
+  }
+}
+.lagoon :is(.feature h3, .details h2) {
+  letter-spacing: 0.028em;
+}
+.lagoon :is(article, .art, .details section) p + p {
+  margin-top: 0.9em;
+}
+.lagoon :is(.intro, .works, .art, .details .feature) p {
+  text-wrap: balance;
+}
+.lagoon :is(.intro, .art) {
+  padding-block: var(--section-space);
+}
+.lagoon .intro h3 {
+  margin-block: 1.5rem 0.38rem;
+  letter-spacing: 0.08em;
+}
+.lagoon .works {
+  padding-block: clamp(3.25rem, 5vw, 4.5rem) clamp(3rem, 4.5vw, 4rem);
+}
+.lagoon .out {
+  gap: 0.65em;
+}
+.lagoon :is(.out, .more)::after {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: inherit;
+  content: "";
+  background: currentColor;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4.5 3H13v8.5' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.lagoon .more {
+  gap: 1.25em;
+  letter-spacing: 0.045em;
+  &::after {
+    width: 2em;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M0 8h30m-6-6 6 6-6 6' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  }
+  &[href="/"]::after {
+    order: -1;
+    scale: -1 1;
+  }
+}
+.lagoon .links {
+  & > div > .out {
+    padding: 0.8rem 1.25rem;
+    line-height: 1.65;
+    letter-spacing: 0.012em;
+  }
+  & span {
+    letter-spacing: 0.035em;
+  }
+  & .out::after {
+    color: var(--accent);
+  }
+}
+.lagoon .history ul {
+  margin-block: 1.25rem 0;
+  line-height: 1.9;
+  letter-spacing: 0.012em;
+  overflow-wrap: anywhere;
+}
+
+.lagoon .details {
+  & h2 {
+    margin-bottom: 1rem;
+  }
+  & :is(.feature h3, section h2) + p {
+    margin-top: 0;
+  }
+}
+
+.lagoon :is(.details, .gallery) {
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+}
+.lagoon
+  :is(
+    .brand,
+    :where(#theme),
+    .motion-toggle,
+    footer a:last-child,
+    dialog button
+  ):not([hidden]) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.lagoon :is(.brand, :where(#theme), .motion-toggle, footer a:last-child) {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.lagoon footer a:last-child {
+  width: 44px;
+  padding: 0;
+  margin-inline-end: -12px;
+}
+.lagoon :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.lagoon :is(footer, dialog) :focus-visible {
+  outline-color: #c8f5f0;
+}
+.lagoon dialog::backdrop {
+  background: #061820e8;
+  backdrop-filter: blur(6px);
+}
+@media (hover: hover) {
+  .lagoon
+    :is(.brand, :where(#theme), .motion-toggle, footer a:last-child):hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+.lagoon .links > div > .out:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+@media (min-width: 741px) {
+  .lagoon .intro > div {
+    padding-top: 0.3rem;
+  }
+  .lagoon .artgrid {
+    grid-template-columns: 46% 48%;
+  }
+  .lagoon .artnote p {
+    margin-top: 0.85em;
+  }
+  .lagoon .works .feature {
+    margin-top: clamp(1.5rem, 2vw, 2rem);
+  }
+  .lagoon :is(.works, .artnote, .details) > .more,
+  .lagoon .works .wrap > .more {
+    margin-top: 1.75rem;
+  }
+}
+@media (max-width: 740px) {
+  .lagoon header .bar {
+    gap: clamp(4px, 2vw, 12px);
+    width: min(94%, 38rem);
+  }
+  .lagoon :is(.brand, :where(#theme), .motion-toggle) {
+    width: clamp(32px, 10vw, 40px);
+    min-height: 40px;
+    padding: 0;
+  }
+  .lagoon .motion-toggle {
+    margin-right: 0;
+  }
+  .lagoon :is(.intro, .links) {
+    gap: 1.1rem;
+  }
+  .lagoon .intro {
+    & h3 {
+      margin-top: 1.25rem;
+    }
+    & .mark {
+      width: 2.35em;
+      margin-left: 0.55em;
+    }
+  }
+  .lagoon .works {
+    & .feature {
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    & .wrap {
+      padding-left: 2%;
+    }
+  }
+  .lagoon :is(.feature, .artintro) p {
+    margin-top: 0.8rem;
+  }
+  .lagoon .more {
+    margin-top: 1.4rem;
+  }
+  .lagoon .gallerylinks .more {
+    margin-block: 0 0.8rem;
+  }
+  .lagoon .artgrid {
+    gap: 1.55rem;
+  }
+  .lagoon .links {
+    & > div > .out {
+      gap: 0.45rem;
+      padding: 1rem 0.75rem;
+    }
+    & span {
+      font-size: 0.86rem;
+    }
+  }
+  .lagoon .history {
+    row-gap: 2.25rem;
+
+    & ul {
+      font-size: 0.95rem;
+    }
+  }
+  .lagoon .details .feature {
+    gap: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .lagoon .links > div > .out {
+    padding-inline: 0.625rem;
+    font-size: 0.9375rem;
+  }
+  .lagoon .links span {
+    font-size: 0.8rem;
+    letter-spacing: 0.015em;
+  }
+  .lagoon header .bar {
+    gap: 3px;
+  }
+}
+@media (forced-colors: active) {
+  .lagoon {
+    scrollbar-color: auto;
+  }
+  .lagoon ::selection {
+    color: HighlightText;
+    background: Highlight;
+  }
+}

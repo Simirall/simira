@@ -1,25 +1,26 @@
-import { HouseIcon } from "@phosphor-icons/react/dist/ssr";
-import { Link } from "waku";
+import { Meta } from "../../components/Meta";
 
-export default async function QRPage() {
+export default function QRPage() {
   return (
-    <div className="flex grow flex-col items-center justify-center gap-8">
-      <title>Simirall</title>
-      <h1 className="text-3xl font-light">しみらー / Simirall</h1>
-      <img
-        alt="Home QR"
-        className="w-40 rounded-3xl shadow-lg"
-        src="/qr.avif"
+    <>
+      <Meta
+        description="しみらーのプロフィールを開くQRコード。"
+        path="/qr"
+        title="QRコード | しみらー"
       />
-      <Link to="/">
-        <HouseIcon className="text-5xl" weight="fill" />
-      </Link>
-    </div>
+      <div className="qr">
+        <h1>しみらー / Simirall</h1>
+        <img
+          alt="しみらーのプロフィールのQRコード"
+          height="200"
+          src="/images/qr.avif"
+          width="200"
+        />
+        <a className="more" href="/">
+          トップへ
+        </a>
+      </div>
+    </>
   );
 }
-
-export const getConfig = async () => {
-  return {
-    render: "static",
-  } as const;
-};
+export const getConfig = async () => ({ render: "static" }) as const;

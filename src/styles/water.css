@@ -1,0 +1,320 @@
+.lagoon {
+  --shine: light-dark(#fff9dc, #e4feff);
+  --glow: light-dark(#ffdc9f, #93e8ff);
+  --aqua: light-dark(#a0d6ce, #437e90);
+  --cyan: light-dark(#439ea6, #2b7488);
+  --blue: light-dark(#226881, #133f60);
+  --abyss: light-dark(#b7d5dc, #091f37);
+  --field:
+    linear-gradient(
+      115deg,
+      light-dark(#153e5bb3, transparent) 0%,
+      transparent 54%
+    ),
+    radial-gradient(
+      ellipse at 71% 60%,
+      light-dark(#ffefca, #327480),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      light-dark(#285675, #0b1832),
+      light-dark(#75c4ca, #175273)
+    );
+}
+.lagoon .hero,
+.lagoon .sub {
+  display: block;
+  height: max(390px, 41.6667vw);
+  padding: 0;
+  padding-top: max(56px, 6.5vw);
+  color: #f4fcff;
+  background: var(--field);
+  border-radius: 0;
+}
+.lagoon .hero {
+  & h1,
+  & p {
+    position: static;
+    width: var(--w);
+    max-width: none;
+    margin: 0 auto;
+    text-align: left;
+  }
+  & p {
+    margin-top: 12px;
+    font-size: clamp(15px, 1.25vw, 19px);
+    letter-spacing: 0.1em;
+  }
+}
+.lagoon main {
+  overflow-x: clip;
+}
+.lagoon main:has(.art) {
+  background: radial-gradient(
+    ellipse 65% 440px at 15% 64%,
+    light-dark(#87c7c635, #12667730),
+    transparent
+  );
+}
+.lagoon .sub {
+  height: max(245px, 25vw);
+  padding-top: clamp(46px, 5vw, 100px);
+}
+.lagoon .canvas {
+  position: absolute;
+  bottom: 0;
+  left: 70%;
+  z-index: -1;
+  width: max(100%, 580px);
+  aspect-ratio: 12 / 5;
+  pointer-events: none;
+  isolation: isolate;
+  translate: -70% 0;
+}
+.canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lagoon .sub .canvas {
+  aspect-ratio: 4 / 1;
+}
+.lagoon :is(.hero, .sub) {
+  margin-bottom: 0;
+  overflow: visible;
+
+  & .canvas {
+    overflow: clip;
+  }
+  &::after {
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    z-index: -1;
+    height: clamp(110px, 16vw, 260px);
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(var(--abyss), transparent);
+  }
+}
+.lagoon :is(.intro, .details, .gallery) {
+  position: relative;
+}
+@media (min-width: 741px) {
+  .lagoon .intro .mark {
+    margin-left: 0;
+  }
+}
+@media (min-width: 741px) and (max-width: 940px) {
+  .lagoon .pair .portrait {
+    left: 42%;
+  }
+}
+.lagoon .works:before {
+  background: linear-gradient(
+    120deg,
+    var(--mid) 70%,
+    color-mix(in srgb, var(--mid), var(--cyan) 20%)
+  );
+}
+@media (max-width: 740px) {
+  .lagoon .hero {
+    height: calc(160px + max(242px, 41.6667vw));
+    padding-top: 32px;
+  }
+  .lagoon .sub {
+    height: calc(84px + max(145px, 25vw));
+    padding-top: 26px;
+  }
+  .lagoon .hero h1,
+  .lagoon .sub h1 {
+    margin-top: 0;
+  }
+  .lagoon .hero .canvas,
+  .lagoon .sub .canvas {
+    left: 69%;
+    translate: -69% 0;
+  }
+}
+.lagoon :is(.stage, .pair, footer) {
+  position: relative;
+  isolation: isolate;
+}
+.ornament {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.mark {
+  width: clamp(80px, 9vw, 116px);
+  margin: 20px 0 0 8px;
+}
+.details .mark {
+  display: inline-block;
+  width: 66px;
+  margin: 0 0 0 22px;
+  vertical-align: middle;
+}
+.frame,
+.portrait,
+.ending {
+  position: absolute;
+  z-index: -1;
+}
+.frame,
+.portrait {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.frame {
+  width: 121%;
+}
+.lagoon .frame {
+  --swell-far: light-dark(#abcdd1, #2b4956);
+  --swell-light: light-dark(#94c6c3, #396669);
+  --swell-mid: light-dark(#85b8bf, #315964);
+  --swell-deep: light-dark(#779fad, #233f55);
+
+  & .surface-layers stop:first-child {
+    stop-opacity: 0;
+  }
+}
+.lagoon .feature > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+.lagoon .expand {
+  position: relative;
+  pointer-events: none;
+}
+.image-curve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lagoon .expand img {
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+.lagoon .feature .expand img {
+  box-shadow: none;
+}
+.stage .expand {
+  margin: auto;
+}
+.details .feature {
+  overflow-y: clip;
+}
+.app-ripples {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  z-index: -1;
+  width: 136%;
+  height: calc(100% + 54px);
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent 3%,
+    black 21% 79%,
+    transparent 97%
+  );
+  translate: -50% 0;
+
+  .feature:nth-of-type(even) & {
+    scale: -1 1;
+  }
+}
+@media (min-width: 1200px) {
+  .lagoon .works {
+    & .stage {
+      margin-right: clamp(-200px, 300px - 23vw, 0px);
+    }
+    & .memo {
+      max-height: clamp(340px, 20vw + 100px, 492px);
+    }
+    & .frame {
+      width: 115%;
+    }
+  }
+}
+.portrait {
+  top: 50%;
+  width: min(43vw, 550px);
+}
+.gallery .portrait {
+  top: 41%;
+  left: 58%;
+  width: 61%;
+  opacity: 0.62;
+}
+.night,
+[data-mode="dark"] .pair .day {
+  opacity: 0;
+}
+[data-mode="dark"] .pair .night {
+  opacity: 1;
+}
+.lagoon footer {
+  margin-top: clamp(40px, 5vw, 88px);
+  overflow: clip;
+  overflow-clip-margin: 0;
+  background: transparent;
+  padding-top: max(102px, 14.1vw);
+
+  & .bar {
+    width: 100%;
+    padding-inline: max(9%, (100% - 1060px) / 2);
+    background: var(--pool);
+  }
+}
+.ending {
+  bottom: 103px;
+  left: 50%;
+  width: max(100%, 720px);
+  translate: -50% 0;
+}
+.lagoon .links {
+  padding-bottom: 0;
+}
+@media (max-width: 740px) {
+  .intro .mark {
+    display: inline-block;
+    width: 65px;
+    margin: 0 0 0 22px;
+    vertical-align: middle;
+  }
+  .stage {
+    margin: 22px 4% 10px;
+  }
+  .frame {
+    left: 53%;
+    width: 131%;
+  }
+  .lagoon .works {
+    & .frame {
+      width: 148%;
+    }
+    & .stage {
+      margin-block: 10% 8%;
+    }
+  }
+  .pair .portrait {
+    width: min(108vw, 570px);
+  }
+  .gallery .portrait {
+    top: 45%;
+    left: 50%;
+    width: 116%;
+  }
+  .lagoon footer {
+    margin-top: 40px;
+  }
+  .ending {
+    left: 32%;
+    translate: -32% 0;
+  }
+}

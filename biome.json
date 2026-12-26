@@ -6,6 +6,7 @@
     "useIgnoreFile": false
   },
   "files": {
+    "includes": ["**", "!src/pages.gen.ts"],
     "ignoreUnknown": false
   },
   "formatter": {
@@ -15,23 +16,38 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
-      "nursery": {
-        "useTailwindSortedClasses": {
-          "level": "error",
-          "fix": "safe"
-        }
-      }
-    }
-  },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "double"
+      "preset": "recommended"
     }
   },
   "css": {
-    "parser": {
-      "tailwindDirectives": true
+    "formatter": { "enabled": true, "quoteStyle": "double" },
+    "linter": { "enabled": true },
+    "assist": { "enabled": true }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.css"],
+      "linter": {
+        "rules": {
+          "preset": "all",
+          "style": {
+            "noHexColors": "off",
+            "noExcessiveLinesPerFile": {
+              "level": "warn",
+              "options": { "maxLines": 600 }
+            }
+          },
+          "suspicious": {
+            "useBaseline": "info",
+            "noDuplicateSelectors": "error"
+          }
+        }
+      }
+    }
+  ],
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double"
     }
   },
   "assist": {

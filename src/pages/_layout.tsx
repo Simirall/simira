@@ -1,29 +1,39 @@
 import "../styles.css";
-
-import { type ReactNode, ViewTransition } from "react";
-import { Nav } from "./_components/Nav";
-
-type RootLayoutProps = { children: ReactNode };
-
-export default async function RootLayout({ children }: RootLayoutProps) {
+import type { ReactNode } from "react";
+import { Preferences } from "../components/Preferences";
+import { Shore } from "../components/Water";
+export default function Layout({ children }: { children: ReactNode }) {
+  const brand = (
+    <a className="brand" href="/#top">
+      <svg
+        fill="light-dark(#174962,#b1e5e6)"
+        height="36"
+        viewBox="0 0 48 40"
+        width="44"
+      >
+        <title>トップ</title>
+        <path d="M7 21A17 17 0 0 1 41 20C29 14 21 27 7 21Z" />
+        <g fill="light-dark(#148b91,#52b9b7)">
+          <path d="M4 23C22 32 29 14 44 25C29 22 20 38 4 23Z" />
+          <rect height="3.5" rx="1.75" width="13" x="16" y="32" />
+        </g>
+        <rect height="2.4" rx="1.2" width="5" x="23" y="37" />
+      </svg>
+    </a>
+  );
   return (
-    <ViewTransition>
-      <div className="h-svh bg-radial-[at_25%_25%] from-sky-50 via-sky-100 to-sky-200 p-4 sm:p-12 dark:from-cyan-900 dark:via-sky-950 dark:to-gray-900">
-        <div className="mockup-window h-full w-full rounded-2xl border-4 border-sky-200 bg-sky-200 shadow-xl dark:border-sky-700 dark:bg-sky-700">
-          <div className="h-full [scrollbar-color:white_var(--color-sky-200)] overflow-y-scroll bg-white bg-[radial-gradient(#0069a8_1px,transparent_1px)] bg-size-[16px_16px] dark:[scrollbar-color:white_var(--color-sky-700)] dark:bg-slate-500 dark:bg-[radial-gradient(#fff_1px,transparent_1px)]">
-            <main className="flex min-h-full flex-col items-center justify-center-safe p-4 py-8 text-xl text-slate-800 dark:text-slate-100">
-              {children}
-            </main>
-          </div>
-          <Nav />
+    <Preferences brand={brand}>
+      <main>{children}</main>
+      <footer>
+        <div className="bar wrap">
+          <a href="/">© Simirall</a>
+          <a aria-label="ページ上部へ" href="#top">
+            ↑
+          </a>
         </div>
-      </div>
-    </ViewTransition>
+        <Shore />
+      </footer>
+    </Preferences>
   );
 }
-
-export const getConfig = async () => {
-  return {
-    render: "static",
-  } as const;
-};
+export const getConfig = async () => ({ render: "static" }) as const;

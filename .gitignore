@@ -1,8 +1,8 @@
-# prod
+# ビルド成果物
 dist/
 dist-server/
 
-# dev
+# 開発環境
 .cache
 .yarn/
 !.yarn/releases
@@ -13,16 +13,17 @@ dist-server/
 .idea/usage.statistics.xml
 .idea/shelf
 
-# deps
+# 依存関係とローカルの作業データ
 node_modules/
 .wrangler
+.cloudflare/
 
-# env
+# 環境変数
 .env
 .env.production
 .dev.vars
 
-# logs
+# ログとビルド情報
 *.tsbuildinfo
 logs/
 *.log
@@ -32,5 +33,6 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# misc
+# その他
+public/asset/
 .DS_Store

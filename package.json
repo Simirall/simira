@@ -2,33 +2,30 @@
   "name": "my-page-new",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "waku dev",
-    "build": "waku build",
-    "start": "wrangler dev --config dist/server/wrangler.json --local",
-    "deploy": "pnpm run build && wrangler deploy --config dist/server/wrangler.json",
+    "build": "waku build && vite build",
+    "start": "vite preview",
+    "deploy": "pnpm run build && cf deploy --prebuilt --no-provision",
     "typecheck": "tsc --noEmit",
     "check": "biome check --write ./src",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "cf-typegen": "cf workers types"
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
-    "hono": "^4.13.14",
+    "hono": "^5.0.6",
     "react": "~19.3.1",
     "react-dom": "~19.3.1",
-    "waku": "1.0.0-rc.4"
+    "waku": "1.0.0-rc.8"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
+    "@biomejs/biome": "2.6.12",
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "daisyui": "^5.7.50",
-    "tailwindcss": "4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.5",
-    "wrangler": "^4.152.0"
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

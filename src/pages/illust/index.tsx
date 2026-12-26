@@ -1,18 +1,35 @@
-import { Title } from "../../_common/Title";
-import { Mirai } from "./_components/Mirai";
-
-export default async function IllustPage() {
+import { ExternalLink } from "../../components/ExternalLink";
+import { Meta } from "../../components/Meta";
+import { Photo } from "../../components/Photos";
+import { GalleryWaves, Sky } from "../../components/Water";
+export default function IllustPage() {
   return (
     <>
-      <title>Illust - Simirall</title>
-      <Title>Illustrations</Title>
-      <Mirai />
+      <Meta
+        description="オリジナルキャラクター、浅石みらいのイラスト。札幌の絵と青い線画。"
+        path="/illust"
+        title="Illust | しみらー"
+      />
+      <div className="sub">
+        <h1 className="wrap">Illust</h1>
+        <Sky compact />
+      </div>
+      <div className="gallery wrap">
+        <p>一次創作「浅石みらい」や二次創作のイラストを描きます。</p>
+        <Photo fetchPriority="high" loading="eager" name="sapporo" />
+        <Photo loading="eager" name="sketch" />
+        <GalleryWaves />
+        <div className="gallerylinks">
+          <a className="more" href="/">
+            トップへ戻る
+          </a>
+          <ExternalLink href="https://www.pixiv.net/users/33067555">
+            Pixiv
+          </ExternalLink>
+          <ExternalLink href="https://simirall.booth.pm/">BOOTH</ExternalLink>
+        </div>
+      </div>
     </>
   );
 }
-
-export const getConfig = async () => {
-  return {
-    render: "static",
-  } as const;
-};
+export const getConfig = async () => ({ render: "static" }) as const;

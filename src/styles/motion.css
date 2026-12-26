@@ -1,0 +1,425 @@
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  html .hero h1,
+  html .hero p {
+    animation: arrive 0.65s 0.32s backwards;
+  }
+  html .hero p {
+    animation-delay: 0.48s;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+
+  .lagoon:not([data-paused]) :is(.details, .gallery) .expand.reveal {
+    animation: arrive 0.6s var(--flow) backwards;
+  }
+  .lagoon .feature.reveal h3 {
+    animation: arrive 0.68s backwards;
+  }
+
+  .lagoon {
+    --flow: cubic-bezier(0.23, 0.76, 0.18, 1);
+  }
+  html .canvas {
+    & :is(.rise-disk, .wave, .burst) {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation-duration: 1.06s;
+      animation-timing-function: var(--flow);
+      animation-delay: calc(var(--i, 0) * 80ms);
+      animation-fill-mode: backwards;
+    }
+    & .rise-disk {
+      animation-name: rising;
+      animation-duration: 1.4s;
+    }
+    & .wave {
+      animation-name: swell;
+      animation-delay: calc(var(--i) * 68ms);
+    }
+    & .glimmer {
+      /* 太陽が昇りきる頃に、反射光が手前まで届くようにする。 */
+      animation: water-light 0.48s ease-in-out calc(0.52s + var(--depth) * 3ms)
+        backwards;
+    }
+  }
+  @keyframes water-light {
+    from {
+      opacity: 0;
+    }
+  }
+  html .canvas .burst {
+    animation-name: bloom;
+    animation-duration: 0.65s;
+    animation-delay: calc(0.52s + var(--i) * 76ms);
+  }
+  @keyframes rising {
+    from {
+      opacity: 0;
+      transform: translateY(78%) scale(0.48);
+    }
+  }
+  @keyframes swell {
+    from {
+      transform: translateY(95%) rotate(-3deg);
+    }
+  }
+  @keyframes reflect {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+  @keyframes bloom {
+    from {
+      opacity: 0;
+      transform: scale(0) rotate(-35deg);
+    }
+  }
+
+  .lagoon .intro .mark.reveal > rect {
+    animation-name: reflect;
+  }
+  .lagoon .works .feature:where(.reveal) .stage .expand {
+    animation: surface-memo 0.85s 0.1s var(--flow) backwards;
+  }
+  @keyframes surface-memo {
+    from {
+      opacity: 0;
+      transform: translateY(22%) scale(0.88);
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .day,
+  .night {
+    transition: opacity 0.45s;
+  }
+  .lagoon .pair :is(.day, .night) {
+    transition:
+      opacity 0.38s,
+      transform 0.65s var(--flow);
+  }
+  .lagoon[data-mode="dark"] .pair .day,
+  .lagoon[data-mode="light"] .pair .night {
+    transform: translateY(46px);
+  }
+  .lagoon .links .out svg {
+    transition: scale 0.28s var(--flow);
+  }
+  .lagoon .links .out:is(:hover, :focus-visible) svg {
+    scale: 1.12;
+  }
+  .ornament.reveal > :not(defs, .surface-layers, .breaker) {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: bloom 0.78s var(--flow) backwards;
+  }
+  /* 固定したマスクの奥で波がせり上がる。反射光は波とは別の周期で動かす。 */
+  .lagoon .breaker {
+    --lift: 108%;
+    --delay: 0ms;
+    --start: 0%;
+    --finish: 34%;
+    transform-box: view-box;
+  }
+  .lagoon .frame {
+    --travel: 12%;
+  }
+  .lagoon .portrait {
+    --travel: -17%;
+  }
+  .lagoon .breaker.middle {
+    --lift: 92%;
+    --delay: 135ms;
+    --start: 10%;
+    --finish: 42%;
+  }
+  .lagoon .breaker.near {
+    --lift: 78%;
+    --delay: 285ms;
+    --start: 21%;
+    --finish: 50%;
+  }
+  .lagoon .ornament.reveal .breaker {
+    animation: crest-in 900ms var(--delay) var(--flow) backwards;
+  }
+  .lagoon .ending.reveal .breaker.near {
+    transform-origin: center bottom;
+    animation-name: shoreline-in;
+  }
+  @keyframes shoreline-in {
+    from {
+      transform: scaleY(0.24);
+    }
+  }
+  .lagoon .portrait.reveal .sparkles {
+    animation: starlight 500ms 450ms ease-out backwards;
+  }
+  @keyframes crest-in {
+    from {
+      transform: translate(var(--travel, 0%), var(--lift));
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes starlight {
+    from {
+      opacity: 0;
+      transform: translateY(6%);
+    }
+  }
+  .ornament.reveal > :nth-child(2):not(.surface-layers) {
+    animation-delay: 0.09s;
+  }
+  .ornament.reveal > :nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .ornament.reveal > :nth-child(n + 4) {
+    animation-delay: 0.29s;
+  }
+  .lagoon #curve-mirai path {
+    transform-origin: 52% 50%;
+    transform-box: fill-box;
+  }
+  .lagoon .art:where(.reveal) #curve-mirai path {
+    animation: reveal-painting 1s var(--flow) backwards;
+  }
+  @keyframes reveal-painting {
+    from {
+      transform: scale(0.36, 0.14);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @supports (animation-timeline: view()) and
+    (animation-range: cover 0% cover 50%) {
+    .lagoon .stage {
+      view-timeline-name: --memo;
+      --water-time: --memo;
+    }
+    .lagoon .works .feature .stage .expand {
+      animation: surface-memo auto cubic-bezier(0.32, 0.06, 0.23, 1) both;
+      animation-timeline: --memo;
+      animation-range: cover 9% cover 50%;
+    }
+    .lagoon .pair {
+      --water-time: --painting;
+      view-timeline-name: --painting;
+    }
+    .lagoon :is(.stage, .pair) .ornament .breaker {
+      animation: crest-in auto cubic-bezier(0.23, 0.12, 0.23, 1) both;
+      animation-timeline: var(--water-time);
+      animation-range: cover var(--start) cover var(--finish);
+    }
+    .lagoon .art .pair {
+      & .portrait .sparkles {
+        animation: starlight auto ease-out both;
+        animation-timeline: --painting;
+        animation-range: cover 26% cover 47%;
+      }
+      & #curve-mirai path {
+        animation: reveal-painting auto cubic-bezier(0.24, 0.16, 0.24, 1) both;
+        animation-timeline: --painting;
+        animation-range: entry-crossing 40% cover 50%;
+      }
+    }
+  }
+  .lagoon .works .feature.reveal .stage:focus-within .expand {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lagoon header button.motion-toggle:not([hidden]) {
+    display: none;
+  }
+
+  :root.lagoon :is(a, button, img, .out),
+  :root.lagoon *::before,
+  :root.lagoon *::after {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  :root {
+    --duration: 350ms;
+
+    &:not([data-effect]) header {
+      view-transition-name: masthead;
+    }
+  }
+  ::view-transition-group(masthead) {
+    animation-name: none;
+  }
+  :root:not([data-effect])::view-transition-new(root) {
+    mix-blend-mode: plus-lighter;
+    animation-name: page-in;
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  [data-effect="theme"] {
+    --duration: 600ms;
+  }
+  :is([data-effect="theme"], [data-paused])
+    :is(.day, .night, .pair .day, .pair .night) {
+    transition: none;
+  }
+  [data-effect="zoom-in"] {
+    --duration: 300ms;
+  }
+  [data-effect="zoom-out"] {
+    --duration: 220ms;
+  }
+  [data-effect^="zoom"] dialog[open] img {
+    view-transition-name: artwork;
+  }
+  ::view-transition-new(artwork) {
+    animation-name: artwork-in;
+  }
+  ::view-transition-old(artwork) {
+    animation-name: artwork-in;
+    animation-direction: reverse;
+  }
+  @keyframes artwork-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--duration);
+    animation-timing-function: cubic-bezier(0.22, 0.65, 0.25, 1);
+  }
+  [data-paused]::view-transition-group(*),
+  [data-paused]::view-transition-old(*),
+  [data-paused]::view-transition-new(*) {
+    animation: none;
+  }
+  [data-paused]::view-transition-old(*) {
+    display: none;
+  }
+}
+
+.favorites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  & li {
+    display: flex;
+    gap: 0.55em;
+    align-items: center;
+    line-height: 2;
+  }
+  & svg {
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    &:not([data-paused]) .favorites {
+      display: grid;
+      overflow: hidden;
+      font-size: 1.25rem;
+    }
+    &:not([data-paused]) .favorites li:not(:only-child) {
+      grid-area: 1 / 1;
+      animation: reel var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  }
+}
+
+.bar button svg,
+.bar button svg * {
+  transform-origin: center;
+}
+.motion-left {
+  clip-path: polygon(25% 20%, 41% 20%, 41% 80%, 25% 80%);
+}
+.motion-right {
+  clip-path: polygon(59% 20%, 75% 20%, 75% 80%, 59% 80%);
+}
+[data-paused] .motion-left {
+  clip-path: polygon(26% 14%, 56% 32%, 56% 68%, 26% 86%);
+}
+[data-paused] .motion-right {
+  clip-path: polygon(54% 31%, 86% 50%, 86% 50%, 54% 69%);
+}
+#theme .starlight,
+[data-mode="dark"] #theme .rays {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.2);
+}
+[data-mode="dark"] #theme .starlight {
+  opacity: 1;
+  transform: none;
+}
+#theme .orb {
+  transform: scale(0.62);
+}
+#theme .shadow {
+  transform: translate(13px, -13px);
+}
+[data-mode="dark"] #theme :is(.orb, .shadow) {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar button svg,
+  .bar button svg :is(g, path, circle) {
+    transition:
+      transform 0.52s cubic-bezier(0.22, 0.8, 0.25, 1),
+      opacity 0.32s;
+  }
+  .motion-toggle rect {
+    transition: clip-path 0.42s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  :root:not([data-paused])
+    .motion-toggle:is(:hover, :focus-visible)
+    .motion-left {
+    clip-path: polygon(23% 13%, 39% 13%, 39% 76%, 23% 76%);
+  }
+  :root:not([data-paused])
+    .motion-toggle:is(:hover, :focus-visible)
+    .motion-right {
+    clip-path: polygon(61% 24%, 77% 24%, 77% 87%, 61% 87%);
+  }
+  [data-paused] .motion-toggle:is(:hover, :focus-visible) svg {
+    transform: translateX(2px) scale(1.06);
+  }
+  #theme:is(:hover, :focus-visible) svg {
+    transform: rotate(22.5deg);
+  }
+  [data-mode="dark"] #theme:is(:hover, :focus-visible) .starlight {
+    transform: rotate(-35deg) scale(1.16);
+    transform-origin: 24px 11px;
+  }
+}
