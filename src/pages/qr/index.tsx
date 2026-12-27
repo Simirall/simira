@@ -1,4 +1,5 @@
 import { Meta } from "../../components/Meta";
+import { MoreLink } from "../../components/MoreLink";
 
 export default function QRPage() {
   return (
@@ -16,9 +17,7 @@ export default function QRPage() {
           src="/images/qr.avif"
           width="200"
         />
-        <a className="more" href="/">
-          トップへ
-        </a>
+        <MoreLink href="/">トップへ</MoreLink>
       </div>
     </>
   );

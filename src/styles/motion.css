@@ -115,10 +115,21 @@
   .lagoon[data-mode="light"] .pair .night {
     transform: translateY(46px);
   }
-  .lagoon .links .out svg {
+  @media (hover: hover) {
+    .link-arrow {
+      transition: transform 0.3s;
+    }
+    .more:hover .link-arrow {
+      transform: translateX(5px);
+    }
+    .out:hover .link-arrow {
+      transform: translate(3px, -3px);
+    }
+  }
+  .lagoon .links .out svg:first-child {
     transition: scale 0.28s var(--flow);
   }
-  .lagoon .links .out:is(:hover, :focus-visible) svg {
+  .lagoon .links .out:is(:hover, :focus-visible) svg:first-child {
     scale: 1.12;
   }
   .ornament.reveal > :not(defs, .surface-layers, .breaker) {

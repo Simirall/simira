@@ -1,3 +1,4 @@
+import { MoreLink } from "../components/MoreLink";
 import { Sky } from "../components/Water";
 export default function NotFound() {
   return (
@@ -10,9 +11,7 @@ export default function NotFound() {
       </div>
       <div className="wrap details">
         <p>ページが見つかりませんでした。</p>
-        <a className="more" href="/">
-          トップへ戻る
-        </a>
+        <MoreLink href="/">トップへ戻る</MoreLink>
       </div>
     </>
   );

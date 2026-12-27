@@ -75,28 +75,9 @@
 .lagoon .out {
   gap: 0.65em;
 }
-.lagoon :is(.out, .more)::after {
-  flex: none;
-  width: 1em;
-  height: 1em;
-  font-size: inherit;
-  content: "";
-  background: currentColor;
-  mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4.5 3H13v8.5' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
 .lagoon .more {
   gap: 1.25em;
   letter-spacing: 0.045em;
-  &::after {
-    width: 2em;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16'%3E%3Cpath d='M0 8h30m-6-6 6 6-6 6' stroke='black' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-  }
-  &[href="/"]::after {
-    order: -1;
-    scale: -1 1;
-  }
 }
 .lagoon .links {
   & > div > .out {
@@ -106,9 +87,6 @@
   }
   & span {
     letter-spacing: 0.035em;
-  }
-  & .out::after {
-    color: var(--accent);
   }
 }
 .lagoon .history ul {

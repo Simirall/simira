@@ -1,5 +1,6 @@
 import { ExternalLink } from "../../components/ExternalLink";
 import { Meta } from "../../components/Meta";
+import { MoreLink } from "../../components/MoreLink";
 import { Photo } from "../../components/Photos";
 import { Glints, Sky } from "../../components/Water";
 
@@ -153,9 +154,7 @@ export default function DevPage() {
             </div>
           </div>
         </section>
-        <a className="more" href="/">
-          トップへ戻る
-        </a>
+        <MoreLink href="/">トップへ戻る</MoreLink>
       </div>
     </>
   );

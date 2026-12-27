@@ -1,5 +1,6 @@
 import { ExternalLink } from "../../components/ExternalLink";
 import { Meta } from "../../components/Meta";
+import { MoreLink } from "../../components/MoreLink";
 import { Photo } from "../../components/Photos";
 import { GalleryWaves, Sky } from "../../components/Water";
 export default function IllustPage() {
@@ -20,9 +21,7 @@ export default function IllustPage() {
         <Photo loading="eager" name="sketch" />
         <GalleryWaves />
         <div className="gallerylinks">
-          <a className="more" href="/">
-            トップへ戻る
-          </a>
+          <MoreLink href="/">トップへ戻る</MoreLink>
           <ExternalLink href="https://www.pixiv.net/users/33067555">
             Pixiv
           </ExternalLink>

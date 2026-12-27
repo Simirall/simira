@@ -82,7 +82,6 @@
 }
 .lagoon :is(.hero, .sub) {
   margin-bottom: 0;
-  overflow: visible;
 
   & .canvas {
     overflow: clip;
@@ -205,8 +204,14 @@
 .stage .expand {
   margin: auto;
 }
-.details .feature {
+/* 本文やリンクを含む記事全体ではなく、プレビューの波だけを区切り線で切る。 */
+.details .feature .stage {
   overflow-y: clip;
+  overflow-clip-margin: 54px;
+
+  @media (max-width: 740px) {
+    overflow-clip-margin: 32px;
+  }
 }
 .app-ripples {
   position: absolute;

@@ -158,12 +158,11 @@ article p,
 .art p {
   margin-top: 18px;
 }
+/* Illust は画像と波を重ねる .pair だけを独立させ、説明文は通常の本文と一緒に描く。 */
 .hero,
 .sub,
-.works,
-.art {
+.works {
   position: relative;
-  overflow: clip;
   isolation: isolate;
 }
 .hero {
@@ -243,27 +242,11 @@ article p,
   font-size: 14px;
   color: var(--accent);
 }
-.out:after {
-  font:
-    18px "Segoe UI Symbol",
-    sans-serif;
-  content: "↗";
+.link-arrow {
+  flex: none;
 }
-.more:after {
-  font:
-    24px "Segoe UI Symbol",
-    sans-serif;
-  content: "⟶";
-}
-.more:after,
-.out:after {
-  transition: transform 0.3s;
-}
-.more:hover:after {
-  transform: translateX(5px);
-}
-.out:hover:after {
-  transform: translate(3px, -3px);
+.more[href="/"] .link-arrow {
+  order: -1;
 }
 .more {
   margin-top: 32px;
@@ -506,7 +489,7 @@ footer {
       gap: 4px;
       font-size: 16px;
     }
-    & svg {
+    & svg:first-child {
       width: 20px;
       height: 20px;
     }

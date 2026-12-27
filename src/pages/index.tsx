@@ -1,6 +1,7 @@
 import { ExternalLink } from "../components/ExternalLink";
 import { Favorites } from "../components/Favorites";
 import { Meta } from "../components/Meta";
+import { MoreLink } from "../components/MoreLink";
 import { Motif } from "../components/Motif";
 import { Photo } from "../components/Photos";
 import { Glints, MemoWaves, MiraiWaves, Sky } from "../components/Water";
@@ -49,9 +50,7 @@ export default function HomePage() {
               <MemoWaves />
             </div>
           </article>
-          <a className="more" href="/dev">
-            個人開発や開発領域について
-          </a>
+          <MoreLink href="/dev">個人開発や開発領域について</MoreLink>
         </div>
       </section>
       <section className="art" id="illust">
@@ -66,9 +65,7 @@ export default function HomePage() {
           </div>
           <div className="artnote">
             <p>昼と夜を描きました。昼の明るさと夜の光の対比が好きです。</p>
-            <a className="more" href="/illust">
-              イラストについて
-            </a>
+            <MoreLink href="/illust">イラストについて</MoreLink>
           </div>
         </div>
       </section>
